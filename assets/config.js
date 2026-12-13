@@ -4,8 +4,9 @@
 //   backend: "apps-script" -> votes go to a Google Sheet through the Apps Script
 //                             in backend/Code.gs. Paste its web app URL below.
 window.VOTE_CONFIG = {
-  backend: "demo",
-  endpoint: "",          // e.g. "https://script.google.com/macros/s/XXXX/exec"
+  backend: "apps-script",
+  // Apps Script attached to the "QR dot votes" Sheet (torimsimpson99@gmail.com)
+  endpoint: "https://script.google.com/macros/s/AKfycby_Qrq1jxHiGkTi2PBVMDkH6LoDMRIMrv8PsC4frD7mjgdl0XWtHivTZ47cqxgaab0F/exec",
   pollSeconds: 8,        // how often the results refresh while someone is looking
   content: "content/questions.json"
 };
