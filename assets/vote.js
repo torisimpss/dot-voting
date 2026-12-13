@@ -65,7 +65,7 @@
   // ---------- helpers ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function isPh(t) { return /PLACEHOLDER/.test(t || ""); }
-  function txt(tag, cls, t) { var e = el(tag, cls, (t || "").replace(/ (—+)$/, "\u00a0$1")); if (isPh(t)) e.classList.add("ph"); return e; }
+  function txt(tag, cls, t) { var e = el(tag, cls, (t || "").replace(/ (—+)$/, "\u00a0$1")); if (isPh(t)) { e.classList.add("ph"); if (!CFG.showPlaceholders) e.hidden = true; } return e; }
   function go(hash) { location.hash = hash; }
   function pager(active) {
     var p = el("div", "pager"); p.setAttribute("aria-hidden", "true");

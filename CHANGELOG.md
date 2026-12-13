@@ -6,3 +6,4 @@
 - Demo mode (votes stay on the phone, with made-up dots) and a Google Sheet backend through Apps Script.
 - Plain white background; not yet on the design system.
 - Connected to the "QR dot votes" Google Sheet (Apps Script web app). Demo mode is off.
+- Placeholder text is hidden on the site for now (switch back on with showPlaceholders in assets/config.js).

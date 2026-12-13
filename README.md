@@ -26,7 +26,7 @@ Each question in `content/questions.json` has:
 - `top`, `bottom`, `left`, `right`: the four statements. Top and bottom are opposites; left and right are opposites.
 - `footer`: optional small line at the bottom.
 
-Add as many questions as you like; each one is its own screen. Text containing `PLACEHOLDER` shows with a red dashed outline.
+Add as many questions as you like; each one is its own screen. Text containing `PLACEHOLDER` is hidden on the site. Set `showPlaceholders: true` in `assets/config.js` to show it with a red dashed outline while writing.
 
 `project` at the top separates the data for each QR (e.g. `portal`, `woad`), so one Google Sheet can hold every QR's votes.
 
