@@ -1,0 +1,80 @@
+/* Dot vote prototype. Plain styles for now; to be moved onto the
+   Kerry Lemon QR design system tokens once the design is settled. */
+:root {
+  --ink: #111111;
+  --muted: #555555;
+  --line: #111111;
+  --bg: #ffffff;
+  --dot: clamp(20px, 5.4vmin, 42px);
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Courier New", Courier, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+body { overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* One full-screen "poster" per screen, centred on wide screens */
+.screen {
+  height: 100vh; height: 100dvh;
+  width: min(100vw, 82dvh);
+  margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vmin, 32px) max(12px, env(safe-area-inset-bottom));
+}
+@media (min-aspect-ratio: 1/1) { .screen { width: min(100vw, 92dvh); } }
+
+.prompt { font-size: clamp(22px, 4.4vmin, 44px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 clamp(8px, 2vmin, 20px); }
+
+/* The grid: top label, left label | plot | right label, bottom label */
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr auto; gap: clamp(4px, 1vmin, 10px); }
+.lab { font-size: clamp(15px, 2.9vmin, 28px); line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+.lab-top, .lab-bottom { grid-column: 1 / -1; text-align: center; }
+.lab-left { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+.lab-right { writing-mode: vertical-rl; text-align: center; }
+
+.plot { position: relative; touch-action: none; cursor: crosshair; outline: none; border-radius: 4px; }
+.plot::before, .plot::after { content: ""; position: absolute; background: var(--line); pointer-events: none; }
+.plot::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.plot::after { top: 50%; left: 0; right: 0; height: 1px; }
+.plot:focus-visible { box-shadow: 0 0 0 3px #3f72b5; }
+.plot.locked { cursor: default; }
+
+.hint { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.hint span { background: rgba(255,255,255,.92); padding: 6px 12px; border-radius: 999px; font-size: clamp(14px, 2.4vmin, 20px); color: var(--muted); }
+
+/* Dots (stickers) */
+.dot { position: absolute; width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); border-radius: 50%; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.dot.light { box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.dot.pop { animation: pop .38s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.dot.mine { z-index: 5; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+.dot.mine.placing { transition: left .05s, top .05s; }
+.you { position: absolute; z-index: 6; transform: translate(-50%, calc(var(--dot) * -1 - 4px)); font: 600 12px/1 var(--sans); background: var(--ink); color: #fff; padding: 4px 7px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+
+/* Bottom bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(8px, 1.6vmin, 16px); }
+.status { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+.btn { appearance: none; border: 0; background: var(--ink); color: #fff; font: 600 16px/1 var(--sans); padding: 14px 20px; border-radius: 999px; cursor: pointer; min-height: 48px; }
+.btn[disabled] { opacity: .35; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pager { display: flex; gap: 6px; justify-content: center; padding-top: 10px; }
+.pager i { width: 7px; height: 7px; border-radius: 50%; background: #d4d4d4; }
+.pager i.on { background: var(--ink); }
+.foot { font: 13px/1.35 var(--mono); color: var(--muted); margin: 8px 0 0; text-align: center; }
+
+/* Intro and end screens */
+.page { justify-content: center; gap: 18px; }
+.eyebrow { font: 14px var(--mono); color: var(--muted); margin: 0; }
+.page h1 { font-size: clamp(30px, 6.4vmin, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 400; margin: 0; }
+.page p { font-size: clamp(16px, 2.4vmin, 20px); line-height: 1.4; margin: 0; max-width: 36em; }
+.page .small { font-size: 14px; color: var(--muted); }
+.sticker-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sticker-pick button { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.sticker-pick button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+body.demo .screen { padding-top: max(28px, env(safe-area-inset-top)); }
+h1:focus { outline: none; }
+.ph { outline: 2px dashed #e0533a; outline-offset: 3px; }
+.demo-flag { position: fixed; top: 4px; left: 50%; transform: translateX(-50%); font: 11px var(--mono); background: #fff2a8; padding: 3px 6px; border-radius: 4px; z-index: 10; }
+
+@media (prefers-reduced-motion: reduce) { .dot.pop { animation: none; } .dot.mine.placing { transition: none; } }

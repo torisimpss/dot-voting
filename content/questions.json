@@ -1,0 +1,53 @@
+{
+  "project": "prototype",
+  "intro": {
+    "eyebrow": "Kerry Lemon",
+    "title": "How connected to nature do you feel today?",
+    "text": "PLACEHOLDER: a few short questions about nature, art and this place. Put your dot where you are on each grid, then see where everyone else landed.",
+    "privacy": "PLACEHOLDER: Your dots are anonymous. We don't collect your name, email or location. Kerry uses the answers to understand how people connect with nature.",
+    "start": "Start"
+  },
+  "end": {
+    "title": "Thank you for adding your dots.",
+    "text": "PLACEHOLDER: closing message from Kerry, and what happens with the answers.",
+    "footer": "Want to tell us more? PLACEHOLDER: link or invitation."
+  },
+  "questions": [
+    {
+      "id": "feel-in-nature",
+      "prompt": "When you spend time in nature, you feel ——",
+      "top": "calm, like the world just slowed down.",
+      "bottom": "restless, like you should be doing something else.",
+      "left": "part of it.",
+      "right": "a visitor passing through.",
+      "footer": "Feel like this is not deep enough? PLACEHOLDER: invitation."
+    },
+    {
+      "id": "art-in-a-park",
+      "prompt": "When you find art in a park, you think ——",
+      "top": "it makes me look closer at the place.",
+      "bottom": "it gets in the way of the view.",
+      "left": "I could make something like this.",
+      "right": "this took a lifetime of skill.",
+      "footer": "PLACEHOLDER: footer line."
+    },
+    {
+      "id": "connected-this-week",
+      "prompt": "In the last week, you've felt connected to nature ——",
+      "top": "every single day.",
+      "bottom": "I honestly can't remember when.",
+      "left": "on purpose: I went looking for it.",
+      "right": "by accident: it found me.",
+      "footer": "PLACEHOLDER: footer line."
+    },
+    {
+      "id": "if-it-disappeared",
+      "prompt": "If this place disappeared tomorrow, you would ——",
+      "top": "grieve it like a friend.",
+      "bottom": "barely notice.",
+      "left": "fight to bring it back.",
+      "right": "find another green space nearby.",
+      "footer": "PLACEHOLDER: footer line."
+    }
+  ]
+}
